@@ -1,0 +1,14 @@
+[package]
+name = "sigmaos-dpkg-buildtree"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "dpkg-buildtree-compatible build tree artifact cleaner"
+
+[lib]
+name = "sigmaos_dpkg_buildtree"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dpkg-buildtree"
+path = "src/main.rs"

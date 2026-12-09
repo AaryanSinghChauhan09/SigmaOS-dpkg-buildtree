@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-dpkg-buildtree"
+tier = 2
+stability = "beta"
+language = "rust"
+description = "dpkg-buildtree-compatible build tree artifact cleaner"
+upstream = []
+
+[contract]
+provides = ["dpkg-buildtree", "sigmaos-dpkg-buildtree"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test; 41/41 differential scenarios vs real dpkg-buildtree 1.22.6"
+next_milestone = "none — single-action tool, surface complete"
