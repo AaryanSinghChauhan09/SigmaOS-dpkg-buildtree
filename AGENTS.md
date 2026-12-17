@@ -25,3 +25,7 @@ cargo fmt --check
   usage error, `$buildtree` undef concat warning when getcwd fails,
   `rm` resolved through PATH (stub-able), `die` exit = `$!` else `$?>>8`
   else 255 (ENOTTY=25 after the first non-tty diagnostic ioctl).
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-dpkg-buildtree-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
