@@ -32,20 +32,64 @@ struct Ctx<'a> {
     bang: i32,
     /// perl `$?` — raw wait status of the last `system()` child.
     qmarks: i32,
-    color_init: bool,
+    /// `state $use_color` inside `report_pretty` — resolved lazily on the
+    /// first report call by `setup_color`.
+    use_color: Option<bool>,
 }
 
 impl<'a> Ctx<'a> {
-    /// `Dpkg::ErrorHandling::report` — runs `setup_color` once, which on a
-    /// non-tty leaves `$! = ENOTTY` (25) from the failed `-t` ioctl.
-    fn report(&mut self, kind: &str, msg: &str) {
-        if !self.color_init {
-            self.color_init = true;
-            if !std::io::stdout().is_terminal() {
-                self.bang = 25; // ENOTTY
-            }
+    /// `state $use_color = setup_color()` inside `report_pretty` — runs
+    /// once, on the first report. `DPKG_COLORS=always` colors without any
+    /// `-t` ioctl; `auto`/unset runs `-t *STDOUT or -t *STDERR` (a failed
+    /// `-t` leaves `$! = ENOTTY`, and a successful `-t` does not clear it);
+    /// any other value never colors and never ioctls.
+    fn setup_color(&mut self) -> bool {
+        if let Some(c) = self.use_color {
+            return c;
         }
-        let _ = writeln!(self.err, "{}: {}: {}", self.prog, kind, msg);
+        let mode = std::env::var("DPKG_COLORS").unwrap_or_else(|_| "auto".into());
+        let color = match mode.as_str() {
+            "always" => true,
+            "auto" => {
+                let out_tty = std::io::stdout().is_terminal();
+                if !out_tty {
+                    self.bang = 25; // ENOTTY
+                }
+                out_tty || std::io::stderr().is_terminal()
+            }
+            _ => false,
+        };
+        self.use_color = Some(color);
+        color
+    }
+
+    /// `Term::ANSIColor::colored($msg, $attrs)`.
+    fn colored(msg: &str, attrs: &str) -> String {
+        let codes = match attrs {
+            "bold" => "1",
+            "bold red" => "1;31",
+            "bold yellow" => "1;33",
+            _ => return msg.to_string(),
+        };
+        format!("\x1b[{}m{}\x1b[0m", codes, msg)
+    }
+
+    /// `Dpkg::ErrorHandling::report` — `"$progname$typename: $msg\n"` where
+    /// progname is `bold`-colored `"<prog>: "` and typename is its
+    /// report-mode name/color when color is enabled.
+    fn report(&mut self, name: &str, attrs: &str, msg: &str) {
+        let color = self.setup_color();
+        let prog = if color {
+            Self::colored(&format!("{}: ", self.prog), "bold")
+        } else {
+            format!("{}: ", self.prog)
+        };
+        let ty = if color {
+            Self::colored(name, attrs)
+        } else {
+            name.to_string()
+        };
+        let _ = writeln!(self.err, "{}{}: {}", prog, ty, msg);
     }
 
     /// perl `warn` — deduplicated per unique message+location.
@@ -55,7 +99,7 @@ impl<'a> Ctx<'a> {
 
     /// perl `die report(ERROR, ...)` — exits `$!` else `$?>>8` else 255.
     fn die(&mut self, kind_msg: String) -> i32 {
-        self.report("error", &kind_msg);
+        self.report("error", "bold red", &kind_msg);
         if self.bang != 0 {
             self.bang
         } else if self.qmarks >> 8 != 0 {
@@ -67,13 +111,7 @@ impl<'a> Ctx<'a> {
 
     /// `usageerr` — warn report + help hint, always exit 2.
     fn usageerr(&mut self, msg: &str) -> i32 {
-        if !self.color_init {
-            self.color_init = true;
-            if !std::io::stdout().is_terminal() {
-                self.bang = 25;
-            }
-        }
-        let _ = writeln!(self.err, "{}: error: {}", self.prog, msg);
+        self.report("error", "bold red", msg);
         let _ = writeln!(self.err, "\nUse --help for program usage information.");
         2
     }
@@ -123,7 +161,7 @@ fn erasedir(ctx: &mut Ctx, dir: &Path) -> i32 {
                 ctx.qmarks = st
                     .code()
                     .map(|c| c << 8)
-                    .unwrap_or_else(|| 0x7f00 | st.signal().unwrap_or(0));
+                    .unwrap_or_else(|| st.signal().unwrap_or(0));
             }
             #[cfg(not(unix))]
             {
@@ -216,7 +254,7 @@ pub fn execute(args: &[String], prog: &str, out: &mut dyn Write, err: &mut dyn W
         err,
         bang: 0,
         qmarks: 0,
-        color_init: false,
+        use_color: None,
     };
 
     let mut action: Option<String> = None;

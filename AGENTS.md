@@ -25,6 +25,12 @@ cargo fmt --check
   usage error, `$buildtree` undef concat warning when getcwd fails,
   `rm` resolved through PATH (stub-able), `die` exit = `$!` else `$?>>8`
   else 255 (ENOTTY=25 after the first non-tty diagnostic ioctl).
+- `DPKG_COLORS` honored (`auto`/`always`/other) with Term::ANSIColor-style
+  SGR sequences on the progname (`bold`) and typename (`bold red`) prefixes;
+  `auto` tty-probes `-t STDOUT or -t STDERR` like the perl `-t` filetests.
+- Differential-verified vs real dpkg-buildtree 1.22.6: 22/22 scenario cases
+  (arg parsing, clean trees, symlinks, permission failures) plus all
+  DPKG_COLORS modes byte-identical.
 
 ## Repository Skill
 
