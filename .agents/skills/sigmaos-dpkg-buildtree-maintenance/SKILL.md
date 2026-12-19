@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dpkg-buildtree-maintenance
-description: Maintain SigmaOS-dpkg-buildtree (system): dpkg-buildtree-compatible build tree artifact cleaner
+description: "Maintain SigmaOS-dpkg-buildtree (system): dpkg-buildtree-compatible build tree artifact cleaner"
 ---
 
 # SigmaOS-dpkg-buildtree Maintenance & Parity Skill
