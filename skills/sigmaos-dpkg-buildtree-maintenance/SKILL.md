@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-dpkg-buildtree` code, tests, manifest
 | **Category** | Package Management |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 2 |
 | **Provides** | "dpkg-buildtree", "sigmaos-dpkg-buildtree" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Faithful port of dpkg-buildtree 1.22.6
+- **Maturity:** Production-ready; single-action tool, surface complete
+- **Test Evidence:** 8 cargo tests + differential-verified vs real dpkg-buildtree 1.22.6 (41/41 harness cases)
+- **Next Milestone:** Surface complete; maintain parity on upstream changes
+- **CI Workflows:** .github/workflows/ci.yml
+- **Git State:** `main` @ 415ce19 (uncommitted changes present)
 
 ## 3. Rules & Guidelines
 
