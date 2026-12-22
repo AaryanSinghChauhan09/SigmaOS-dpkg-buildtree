@@ -6,7 +6,7 @@ dpkg-buildtree-compatible build tree artifact cleaner
 
 SigmaOS-dpkg-buildtree is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `dpkg-buildtree` `sigmaos-dpkg-buildtree`
+**Provides:** `dpkg-buildtree`, `sigmaos-dpkg-buildtree`
 
 **Depends on:** (none)
 
