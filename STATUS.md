@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  dpkg-buildtree  sigmaos-dpkg-buildtree
+- Provides:  `dpkg-buildtree`, `sigmaos-dpkg-buildtree`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
