@@ -30,6 +30,14 @@
 See `AGENTS.md` — it is the authoritative rule set (build/test gates, no-unsafe, AAA tests,
 GPL-3.0-or-later, SigmaOS identity, no upstream references, fail-fast, secure defaults).
 
+### Debian-Track Readiness (Debian/Mint-style stability)
+
+1. **dpkg parity** — this is a `dpkg-dev`/`debhelper`-family tool; keep
+   semantics aligned with Debian trixie's `dpkg` so packages built for
+   `trixie-sigmaos` remain installable by stock `dpkg`.
+2. **Verification** — validate generated control fields and build
+   artifacts with `dpkg-deb --info`/`lintian` in CI.
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
