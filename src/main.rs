@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! dpkg-buildtree CLI — drop-in compatible with the reference tool.
 
 use sigmaos_dpkg_buildtree as bt;
