@@ -1,6 +1,7 @@
 ## SigmaOS-dpkg-buildtree
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-dpkg-buildtree — Development Plan
 - [dpkg-buildtree_Wiki](dpkg-buildtree_Wiki.md) — SigmaOS-dpkg-buildtree Component Wiki
 
 ## Fleet
